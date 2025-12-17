@@ -1,0 +1,85 @@
+@startuml ER Diagram for Stationery Sales Database
+
+entity "Category" as Category {
+  + id : integer <<PK>>
+  --
+  name : varchar(100) <<unique>>
+}
+
+entity "Manufacturer" as Manufacturer {
+  + id : integer <<PK>>
+  --
+  name : varchar(100) <<unique>>
+}
+
+entity "Supplier" as Supplier {
+  + id : integer <<PK>>
+  --
+  name : varchar(100) <<unique>>
+}
+
+entity "Product" as Product {
+  + id : integer <<PK>>
+  --
+  article : varchar(50) <<unique>>
+  name : varchar(200)
+  unit : varchar(20)
+  price : decimal(10,2)
+  discount : decimal(5,2)
+  quantity : integer
+  description : text
+  photo : varchar(100)
+  --
+  category_id : integer <<FK>>
+  manufacturer_id : integer <<FK>>
+  supplier_id : integer <<FK>>
+}
+
+entity "User" as User {
+  + id : integer <<PK>>
+  --
+  username : varchar(150) <<unique>>
+  email : varchar(254)
+  first_name : varchar(150)
+  last_name : varchar(150)
+  password : varchar(128)
+  is_active : boolean
+  date_joined : datetime
+}
+
+entity "UserProfile" as UserProfile {
+  + id : integer <<PK>>
+  --
+  role : varchar(10)
+  --
+  user_id : integer <<FK, unique>>
+}
+
+entity "Order" as Order {
+  + id : integer <<PK>>
+  --
+  created_at : datetime
+  --
+  user_id : integer <<FK>>
+}
+
+entity "OrderItem" as OrderItem {
+  + id : integer <<PK>>
+  --
+  quantity : integer
+  price : decimal(10,2)
+  --
+  order_id : integer <<FK>>
+  product_id : integer <<FK>>
+}
+
+' Relationships
+Category ||--o{ Product : "has many"
+Manufacturer ||--o{ Product : "has many"
+Supplier ||--o{ Product : "has many"
+User ||--|| UserProfile : "has one"
+User ||--o{ Order : "has many"
+Order ||--o{ OrderItem : "has many"
+Product ||--o{ OrderItem : "has many"
+
+@enduml
